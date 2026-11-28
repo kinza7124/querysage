@@ -30,7 +30,7 @@ MAX_ROWS = 200
 MAX_SCHEMA_TABLES = 10
 # Stock MySQL 8 defaults. Hosted MySQL (e.g. Aiven) may default to ANSI mode, which changes errors.
 MYSQL8_SQL_MODE = "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"
-ALLOWED_DBS = [d.strip() for d in os.getenv("QS_ALLOWED_DBS", "sakila").split(",") if d.strip()]
+ALLOWED_DBS = [d.strip() for d in os.getenv("QS_ALLOWED_DBS", "sakila").strip().split(",") if d.strip()]
 SQLSTATE = {
     1052: "23000", 1054: "42S22", 1055: "42000", 1064: "42000", 1066: "42000", 1111: "HY000", 1136: "21S01",
     1140: "42000", 1146: "42S02", 1222: "21000", 1241: "21000", 1242: "21000", 1248: "42000", 1305: "42000",
@@ -44,19 +44,24 @@ BLOCKED = re.compile(r"^\s*(DROP|TRUNCATE|ALTER|CREATE|RENAME|GRANT|REVOKE|LOCK|
 app = FastAPI(title="QuerySage hosted Live-database API")
 
 
+def env(name: str, default: str = "") -> str:
+    """Environment setting, trimmed (values piped into `vercel env add` can carry a trailing newline)."""
+    return os.getenv(name, default).strip()
+
+
 def _configured() -> bool:
-    return bool(os.getenv("QS_MYSQL_HOST") and os.getenv("QS_MYSQL_USER"))
+    return bool(env("QS_MYSQL_HOST") and env("QS_MYSQL_USER"))
 
 
 def _ssl_args() -> dict:
-    ca = os.getenv("QS_MYSQL_SSL_CA", "").strip()
+    ca = env("QS_MYSQL_SSL_CA")
     if ca:
         path = os.path.join(tempfile.gettempdir(), "qs-mysql-ca.pem")
         if not os.path.exists(path):
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(ca.replace("\\n", "\n"))
         return {"ssl": {"ca": path}}
-    if os.getenv("QS_MYSQL_SSL", "required").lower() in ("required", "1", "true"):
+    if env("QS_MYSQL_SSL", "required").lower() in ("required", "1", "true"):
         ctx = ssl.create_default_context()        # encrypted; certificate not verified without a CA
         ctx.check_hostname = False
         ctx.verify_mode = ssl.CERT_NONE
@@ -68,8 +73,8 @@ def _ssl_args() -> dict:
 def mysql_conn(db: str | None = None):
     if not _configured():
         raise HTTPException(503, "The hosted demo database is not configured.")
-    conn = pymysql.connect(host=os.environ["QS_MYSQL_HOST"], port=int(os.getenv("QS_MYSQL_PORT", "3306")),
-                           user=os.environ["QS_MYSQL_USER"], password=os.getenv("QS_MYSQL_PASSWORD", ""),
+    conn = pymysql.connect(host=env("QS_MYSQL_HOST"), port=int(env("QS_MYSQL_PORT", "3306")),
+                           user=env("QS_MYSQL_USER"), password=env("QS_MYSQL_PASSWORD"),
                            database=db or None, autocommit=False, connect_timeout=5, read_timeout=15,
                            write_timeout=15, charset="utf8mb4",
                            init_command=f"SET SESSION sql_mode = '{MYSQL8_SQL_MODE}'", **_ssl_args())

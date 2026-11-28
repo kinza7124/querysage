@@ -1,6 +1,6 @@
 """One-time setup of the shared demo database used by the hosted site's Live-database mode.
 
-    python deploy/aiven/setup_demo_db.py
+    python deploy/aiven/setup_demo_db.py [path/to/sakila-db.zip]
 
 Reads AIVEN_ADMIN_URI from deploy/aiven/.env (the service URI from the Aiven console, git-ignored).
 Uses deploy/aiven/ca.pem to verify the server certificate if it exists.
@@ -31,7 +31,7 @@ MYSQL8_SQL_MODE = "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZER
 
 def read_env(path: Path) -> dict:
     out = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
         if "=" in line and not line.lstrip().startswith("#"):
             k, v = line.split("=", 1)
             out[k.strip()] = v.strip().strip('"').strip("'")
@@ -83,8 +83,11 @@ def main():
     cur.execute("SELECT VERSION()")
     print("MySQL", cur.fetchone()[0])
 
-    print("Downloading Sakila from", SAKILA_ZIP)
-    data = urllib.request.urlopen(SAKILA_ZIP, timeout=120).read()
+    if len(sys.argv) > 1:                              # optional: path to an already downloaded sakila-db.zip
+        data = Path(sys.argv[1]).read_bytes()
+    else:
+        print("Downloading Sakila from", SAKILA_ZIP)
+        data = urllib.request.urlopen(SAKILA_ZIP, timeout=120).read()
     z = zipfile.ZipFile(io.BytesIO(data))
     read = lambda name: z.read(next(n for n in z.namelist() if n.endswith(name))).decode("utf-8")  # noqa: E731
 
