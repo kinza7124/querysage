@@ -1,7 +1,7 @@
 # Lint rules enforced in CI (.github/workflows/ci.yml).
 target-version = "py311"
 line-length = 140
-extend-exclude = ["video", "app/frontend", "**/node_modules", "**/.venv", "*.ipynb"]
+extend-exclude = ["video", "app/frontend/src", "app/frontend/node_modules", "**/node_modules", "**/.venv", "*.ipynb"]
 
 [lint]
 select = ["E", "F", "W"]

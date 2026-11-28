@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Monitor, Moon, PanelLeft, Sun } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { BROWSER, REMOTE } from '../lib/api'
+import { BROWSER, HOSTED_DB, REMOTE } from '../lib/api'
 import { cx } from '../lib/cx'
 import type { ThemePref } from '../lib/hooks'
 import type { Diagnosis, Mode, Status } from '../lib/types'
@@ -136,8 +136,8 @@ export function StatusBar({ status, database, last }: { status: Status | null; d
         body={
           db?.ok ? (
             <p>
-              Connected to <span className="font-mono">{db.host}</span>. Every query runs in a transaction that is rolled back, and
-              schema-changing statements are never executed.
+              {HOSTED_DB ? 'Connected to the shared demo database (Sakila). ' : <>Connected to <span className="font-mono">{db.host}</span>. </>}
+              Every query runs in a transaction that is rolled back, and schema-changing statements are never executed.
             </p>
           ) : (
             <>
@@ -167,7 +167,7 @@ export function StatusBar({ status, database, last }: { status: Status | null; d
             {database && <span className="text-label-3">· {database}</span>}
           </>
         ) : BROWSER ? (
-          'Live database: local app only'
+          HOSTED_DB ? 'Demo database offline' : 'Live database: local app only'
         ) : (
           'MySQL offline'
         )}

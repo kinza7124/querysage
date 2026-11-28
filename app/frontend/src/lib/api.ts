@@ -14,7 +14,11 @@ export const API_BASE = ((import.meta.env.VITE_API_URL as string | undefined) ??
 export const REMOTE = API_BASE !== ''
 /** Hosted static build: the model runs in the visitor's browser (wllama); Live database needs the local app. */
 export const BROWSER = (import.meta.env.VITE_ENGINE as string | undefined) === 'browser'
-export const BROWSER_LIVE_MESSAGE = 'Live database mode needs the local app, which can reach your MySQL. Paste schema runs right here in your browser.'
+/** Hosted build with the shared demo MySQL behind /api (Vercel function): Live database works online too. */
+export const HOSTED_DB = BROWSER && (import.meta.env.VITE_LIVE_DB as string | undefined) === 'hosted'
+export const BROWSER_LIVE_MESSAGE = HOSTED_DB
+  ? 'The shared demo database is unavailable right now. Paste schema still runs right here in your browser.'
+  : 'Live database mode needs the local app, which can reach your MySQL. Paste schema runs right here in your browser.'
 
 export const OFFLINE_MESSAGE = REMOTE
   ? 'Cannot reach the QuerySage server. A free Hugging Face Space sleeps when idle and takes about a minute to wake up, so try again shortly.'
@@ -49,19 +53,31 @@ async function browserStatus(): Promise<Status> {
       file: MODEL_FILE,
       loaded: st.phase === 'ready',
     },
-    mysql: { ok: false, version: null, detail: BROWSER_LIVE_MESSAGE, host: '' },
+    mysql: HOSTED_DB
+      ? await request<{ mysql: Status['mysql'] }>('/api/status')
+          .then((r) => r.mysql)
+          .catch(() => ({ ok: false, version: null, detail: BROWSER_LIVE_MESSAGE, host: '' }))
+      : { ok: false, version: null, detail: BROWSER_LIVE_MESSAGE, host: '' },
   }
 }
 
 export const api = {
   status: () => (BROWSER ? browserStatus() : request<Status>('/api/status')),
-  databases: () => (BROWSER ? Promise.resolve([] as string[]) : request<string[]>('/api/databases')),
+  databases: () => (BROWSER && !HOSTED_DB ? Promise.resolve([] as string[]) : request<string[]>('/api/databases')),
   schema: (db: string) => request<Schema>(`/api/schema/${encodeURIComponent(db)}`),
   run: (database: string, sql: string) =>
     request<RunResult>('/api/run', { method: 'POST', body: JSON.stringify({ database, sql }) }),
   diagnose: async (body: { sql: string; database?: string; schema_sql?: string; error?: string }) => {
     if (!BROWSER) return request<Diagnosis>('/api/diagnose', { method: 'POST', body: JSON.stringify(body) })
     const { diagnoseInBrowser } = await import('./browserEngine')
+    if (body.database && !body.schema_sql) {
+      // Live mode on the hosted site: the function returns CREATE statements for the tables the query uses.
+      const ctx = await request<{ schema_sql: string }>('/api/context', {
+        method: 'POST',
+        body: JSON.stringify({ database: body.database, sql: body.sql }),
+      })
+      return diagnoseInBrowser({ ...body, schema_sql: ctx.schema_sql })
+    }
     return diagnoseInBrowser(body)
   },
 }

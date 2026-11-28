@@ -6,7 +6,7 @@ import { Inspector, ResultsPane } from './components/Panes'
 import { Sidebar } from './components/Sidebar'
 import { SqlEditor, type SqlEditorHandle } from './components/SqlEditor'
 import { Button, Segmented, Spinner } from './components/ui'
-import { api, BROWSER, BROWSER_LIVE_MESSAGE, errorMessage, OFFLINE_MESSAGE } from './lib/api'
+import { api, BROWSER, BROWSER_LIVE_MESSAGE, errorMessage, HOSTED_DB, OFFLINE_MESSAGE } from './lib/api'
 import { cx } from './lib/cx'
 import { EXAMPLES, type Example } from './lib/examples'
 import { MOD, useMediaQuery, useStoredState, useTheme } from './lib/hooks'
@@ -46,7 +46,7 @@ export default function App() {
   /* ---------------- hosted build: model runs in the browser, so start in Paste mode and show download progress */
   useEffect(() => {
     if (!BROWSER) return
-    if (mode === 'live') setMode('paste')
+    if (mode === 'live' && !HOSTED_DB) setMode('paste')
     let unsub = () => {}
     let lastPct = -1
     import('./lib/browserEngine').then(({ onLoadState }) => {
@@ -64,6 +64,11 @@ export default function App() {
     return () => unsub()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  /* hosted site: if the shared demo database is unavailable, fall back to Paste schema */
+  useEffect(() => {
+    if (BROWSER && status && !status.mysql.ok && mode === 'live') setMode('paste')
+  }, [status, mode, setMode])
 
   /* ---------------- status polling */
   useEffect(() => {
@@ -247,7 +252,7 @@ export default function App() {
   }
 
   const changeMode = (m: Mode) => {
-    if (BROWSER && m === 'live') {
+    if (BROWSER && m === 'live' && !status?.mysql.ok) {
       setToast({ text: BROWSER_LIVE_MESSAGE, tone: 'info' })
       return
     }

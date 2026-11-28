@@ -113,3 +113,45 @@ def test_test_data_is_held_out():
     assert not gretel(train) & gretel(test)
     assert not spider(train) & spider(test)
     assert not {r["source_id"] for r in train} & {r["source_id"] for r in test}
+
+
+# ----------------------------------------------------------------------------- hosted Live-database function
+
+def _load_hosted_api():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("hosted_api", ROOT / "app" / "frontend" / "api" / "index.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+hosted = _load_hosted_api()
+
+
+def test_hosted_function_has_the_same_safety_rules_as_the_backend():
+    assert hosted.BLOCKED.pattern == backend.BLOCKED.pattern
+    assert hosted.BLOCKED.flags == backend.BLOCKED.flags
+    assert hosted.MAX_ROWS == backend.MAX_ROWS
+    assert hosted.SQLSTATE == backend.SQLSTATE
+
+
+def test_hosted_function_builds_the_same_schema_context():
+    cols = {"film": [{"name": "film_id", "type": "SMALLINT", "key": "PRI", "view": False},
+                     {"name": "title", "type": "VARCHAR(128)", "key": "", "view": False}],
+            "country": [{"name": "country_id", "type": "SMALLINT", "key": "PRI", "view": False}]}
+    sql = "SELECT COUNT(*) FROM films"
+    assert hosted.relevant_tables(cols, sql) == backend.relevant_tables(cols, sql)
+    assert hosted.create_statement("film", cols["film"]) == backend.create_statement("film", cols["film"])
+
+
+def test_hosted_function_only_allows_the_demo_database():
+    from fastapi import HTTPException
+    assert hosted.check_db_name("sakila") == "sakila"
+    for bad in ("mysql", "information_schema", "sakila; DROP", ""):
+        with pytest.raises(HTTPException):
+            hosted.check_db_name(bad)
+
+
+def test_hosted_function_blocks_ddl_without_touching_the_database():
+    out = hosted.execute("sakila", "DROP TABLE film")
+    assert out["ok"] is False and out["blocked"] is True

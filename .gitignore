@@ -37,3 +37,4 @@ desktop.ini
 
 # voiceover synthesis cache
 video/.vo-cache/
+deploy/aiven/ca.pem

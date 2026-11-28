@@ -53,7 +53,7 @@ jobs:
       - name: Type-check and build (local app, talks to the FastAPI backend)
         run: npm run build
       - name: Type-check and build (hosted site, model runs in the browser)
-        run: VITE_ENGINE=browser npm run build
+        run: VITE_ENGINE=browser VITE_LIVE_DB=hosted npm run build
 
   video:
     name: Launch video (type-check)

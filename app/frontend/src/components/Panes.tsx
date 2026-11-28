@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { AlertTriangle, Check, ChevronRight, Copy, CornerDownLeft, RotateCcw, ShieldCheck, Wand2 } from 'lucide-react'
 import { diffWordsWithSpace } from 'diff'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { REMOTE } from '../lib/api'
+import { HOSTED_DB, REMOTE } from '../lib/api'
 import { cx } from '../lib/cx'
 import { describe, FAMILY_NAME, FAMILY_TINT } from '../lib/errorTypes'
 import { MOD } from '../lib/hooks'
@@ -446,7 +446,7 @@ function Idle({ live, modelReady, canDebug, onDebug }: { live: boolean; modelRea
           <p className="eyebrow">Model</p>
           <p className="mt-1 text-[12.5px] text-label">Qwen3-0.6B · LoRA fine-tuned for MySQL 8</p>
           <p className="mt-0.5 text-[12px] leading-relaxed text-label-3">
-            {REMOTE ? 'Hosted demo: don’t paste private schemas or data.' : 'Runs on this machine. Your schema and queries never leave it.'}
+            {HOSTED_DB ? 'The model runs in your browser. Live mode runs queries on a shared demo database, so don’t enter private data.' : REMOTE ? 'Hosted demo: don’t paste private schemas or data.' : 'Runs on this machine. Your schema and queries never leave it.'}
           </p>
         </div>
       </div>
