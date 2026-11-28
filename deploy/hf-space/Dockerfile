@@ -16,7 +16,7 @@ FROM ubuntu:24.04
 
 # >>> EDIT THIS: direct download link of your GGUF on Hugging Face
 #     (model repo -> Files -> the .gguf file -> "Copy download link"; must contain /resolve/main/)
-ARG GGUF_URL=https://huggingface.co/YOUR-USERNAME/QuerySage-Qwen3-0.6B-GGUF/resolve/main/YOUR-FILE.Q8_0.gguf
+ARG GGUF_URL=https://huggingface.co/Kinzaaa/QuerySage-Qwen3-0.6B-GGUF/resolve/main/querysage-Q8_0.gguf
 # Password of the limited MySQL user. MySQL only listens inside the container, so this is not exposed.
 ARG DB_PASSWORD=querysage-demo
 

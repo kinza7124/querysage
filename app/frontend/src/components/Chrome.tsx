@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Monitor, Moon, PanelLeft, Sun } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { REMOTE } from '../lib/api'
+import { BROWSER, REMOTE } from '../lib/api'
 import { cx } from '../lib/cx'
 import type { ThemePref } from '../lib/hooks'
 import type { Diagnosis, Mode, Status } from '../lib/types'
@@ -142,10 +142,20 @@ export function StatusBar({ status, database, last }: { status: Status | null; d
           ) : (
             <>
               <p>{db?.detail ?? 'Checking…'}</p>
-              {!REMOTE && (
+              {BROWSER ? (
                 <p>
-                  Set your credentials in <span className="font-mono">app/backend/.env</span> and restart the backend, or switch to Paste schema.
+                  Run it locally in a few commands:{' '}
+                  <a className="text-accent underline" href="https://github.com/kinza7124/querysage/blob/main/docs/LOCAL_SETUP.md" target="_blank" rel="noreferrer">
+                    setup guide
+                  </a>
+                  .
                 </p>
+              ) : (
+                !REMOTE && (
+                  <p>
+                    Set your credentials in <span className="font-mono">app/backend/.env</span> and restart the backend, or switch to Paste schema.
+                  </p>
+                )
               )}
             </>
           )
@@ -156,6 +166,8 @@ export function StatusBar({ status, database, last }: { status: Status | null; d
             MySQL {db.version?.split('-')[0]}
             {database && <span className="text-label-3">· {database}</span>}
           </>
+        ) : BROWSER ? (
+          'Live database: local app only'
         ) : (
           'MySQL offline'
         )}
@@ -175,7 +187,12 @@ export function StatusBar({ status, database, last }: { status: Status | null; d
         body={
           m?.ok ? (
             <p>
-              {REMOTE ? (
+              {m.engine === 'browser' ? (
+                <>
+                  Fine-tuned Qwen3-0.6B ({m.variant}), running inside this browser tab with llama.cpp compiled to WebAssembly. It downloads once
+                  (about 640 MB) and is then cached{m.loaded ? '' : '. It loads on your first Debug'}. Your queries and schema never leave this machine.
+                </>
+              ) : REMOTE ? (
                 'Running on the hosted QuerySage demo server. Queries and schemas you enter are sent to that server, so don’t paste private data.'
               ) : m.engine === 'llama.cpp' ? (
                 <>
@@ -205,7 +222,7 @@ export function StatusBar({ status, database, last }: { status: Status | null; d
           )
         }
       >
-        <span className={cx(!m?.ok && 'text-label-2')}>{m?.ok ? `${modelLabel} · ${REMOTE ? 'hosted demo' : 'on-device'}` : 'Model offline'}</span>
+        <span className={cx(!m?.ok && 'text-label-2')}>{m?.ok ? `${modelLabel} · ${m.engine === 'browser' ? 'in your browser' : REMOTE ? 'hosted demo' : 'on-device'}` : 'Model offline'}</span>
       </StatusItem>
     </footer>
   )

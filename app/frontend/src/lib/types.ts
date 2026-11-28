@@ -4,7 +4,7 @@ export type Status = {
     name: string
     url: string | null
     detail: string | null
-    engine?: 'llama.cpp' | 'ollama'
+    engine?: 'llama.cpp' | 'ollama' | 'browser'
     variant?: string | null
     file?: string | null
     loaded?: boolean

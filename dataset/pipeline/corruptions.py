@@ -612,7 +612,6 @@ def insert_value_count(sql, toks, schema, rng):
 
 def union_column_count(sql, toks, schema, rng):
     d = depths(toks)
-    pm = paren_match(toks)
     for i, t in enumerate(toks):
         if t.type == "UNION":
             j = i + 1

@@ -1,0 +1,72 @@
+# Continuous integration. Deployment is handled by Vercel's Git integration:
+# every pull request gets a preview URL and every push to main goes to production
+# (project root: app/frontend, config: app/frontend/vercel.json).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python (lint + tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: app/backend/requirements.txt
+      # The backend's runtime deps minus llama-cpp-python: tests never load the model.
+      - run: pip install ruff pytest fastapi "uvicorn[standard]" pymysql httpx python-dotenv
+      - name: Lint
+        run: ruff check .
+      - name: Tests (prompt consistency, answer parser, safety filter, dataset integrity)
+        run: pytest tests -q
+
+  frontend:
+    name: Frontend (lint + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/frontend/package-lock.json
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type-check and build (local app, talks to the FastAPI backend)
+        run: npm run build
+      - name: Type-check and build (hosted site, model runs in the browser)
+        run: VITE_ENGINE=browser npm run build
+
+  video:
+    name: Launch video (type-check)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: video
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+      - run: npm ci
+      - run: npx tsc -p .

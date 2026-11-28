@@ -6,7 +6,7 @@ import { Inspector, ResultsPane } from './components/Panes'
 import { Sidebar } from './components/Sidebar'
 import { SqlEditor, type SqlEditorHandle } from './components/SqlEditor'
 import { Button, Segmented, Spinner } from './components/ui'
-import { api, errorMessage, OFFLINE_MESSAGE } from './lib/api'
+import { api, BROWSER, BROWSER_LIVE_MESSAGE, errorMessage, OFFLINE_MESSAGE } from './lib/api'
 import { cx } from './lib/cx'
 import { EXAMPLES, type Example } from './lib/examples'
 import { MOD, useMediaQuery, useStoredState, useTheme } from './lib/hooks'
@@ -42,6 +42,28 @@ export default function App() {
   const workspace = useRef<HTMLElement>(null)
   const reqId = useRef(0)
   const live = mode === 'live'
+
+  /* ---------------- hosted build: model runs in the browser, so start in Paste mode and show download progress */
+  useEffect(() => {
+    if (!BROWSER) return
+    if (mode === 'live') setMode('paste')
+    let unsub = () => {}
+    let lastPct = -1
+    import('./lib/browserEngine').then(({ onLoadState }) => {
+      const off = onLoadState((st) => {
+        if (st.phase === 'downloading' && st.total > 0) {
+          const pct = Math.floor((st.loaded / st.total) * 100)
+          if (pct === lastPct) return
+          lastPct = pct
+          setToast({ text: `Downloading the model (first time only): ${pct}% of ${Math.round(st.total / 1e6)} MB`, tone: 'info' })
+        } else if (st.phase === 'loading') setToast({ text: 'Starting the model in your browser…', tone: 'info' })
+        else if (st.phase === 'ready') setToast({ text: 'Model ready: running in your browser', tone: 'ok' })
+      })
+      unsub = () => void off()
+    })
+    return () => unsub()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   /* ---------------- status polling */
   useEffect(() => {
@@ -88,7 +110,7 @@ export default function App() {
 
   useEffect(() => {
     if (!toast) return
-    const t = setTimeout(() => setToast(null), 1900)
+    const t = setTimeout(() => setToast(null), Math.max(1900, toast.text.length * 55))
     return () => clearTimeout(t)
   }, [toast])
 
@@ -225,6 +247,10 @@ export default function App() {
   }
 
   const changeMode = (m: Mode) => {
+    if (BROWSER && m === 'live') {
+      setToast({ text: BROWSER_LIVE_MESSAGE, tone: 'info' })
+      return
+    }
     reset()
     setMode(m)
   }

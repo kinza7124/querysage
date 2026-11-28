@@ -1,0 +1,9 @@
+# Lint rules enforced in CI (.github/workflows/ci.yml).
+target-version = "py311"
+line-length = 140
+extend-exclude = ["video", "app/frontend", "**/node_modules", "**/.venv", "*.ipynb"]
+
+[lint]
+select = ["E", "F", "W"]
+# Style choices used in the dataset scripts: compact one-liners and short loop names.
+ignore = ["E501", "E702", "E731", "E741"]

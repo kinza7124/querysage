@@ -22,9 +22,11 @@
   <img alt="Fix accuracy: 34% to 90%" src="https://img.shields.io/badge/fix%20accuracy-34%25%20%E2%86%92%2090%25-22964f?style=flat-square">
   <img alt="Real-world bugs: 87%" src="https://img.shields.io/badge/real--world%20bugs-87%25-22964f?style=flat-square">
   <img alt="Dataset license: CC-BY-SA-4.0" src="https://img.shields.io/badge/dataset-CC--BY--SA--4.0-555?style=flat-square">
+  <a href="https://github.com/kinza7124/querysage/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/kinza7124/querysage/actions/workflows/ci.yml/badge.svg"></a>
 </p>
 
 <p align="center">
+  <a href="https://querysage-nu.vercel.app"><b>▶ Try it in your browser</b></a> ·
   <a href="#results"><b>Results</b></a> ·
   <a href="#how-it-was-built"><b>How it was built</b></a> ·
   <a href="#the-app"><b>The app</b></a> ·
@@ -67,7 +69,7 @@ Built for the **Qwen Local Hackathon 2026** (Qwen Pakistan).
 
 | Test set | Qwen3-0.6B (base) | **QuerySage** |
 |---|---|---|
-| 735 unseen synthetic queries (held-out domains) | 34.1% | **90.3%** |
+| 735 unseen synthetic queries (held-out domains and schemas) | 34.1% | **90.3%** |
 | 55 hand-written real-world bugs (MySQL's Sakila database) | 36.4% | **87.3%** |
 | Error type identified correctly (test) | 13.6% | **91.6%** |
 | Valid JSON output (test) | 97.4% | **100%** |
@@ -98,7 +100,7 @@ All the numbers and per-example predictions are in [`results/`](results/).
 |---|---|
 | **Base model** | [Qwen/Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B), with thinking mode off |
 | **Task** | Given a schema, a query and an optional MySQL error, return JSON with `error_type`, `cause`, `fixed_query` and `explanation` |
-| **Data** | 7,940 training examples covering **23 MySQL error types** plus a "no error" class. They're built from [gretelai/synthetic_text_to_sql](https://huggingface.co/datasets/gretelai/synthetic_text_to_sql) and [b-mc2/sql-create-context](https://huggingface.co/datasets/b-mc2/sql-create-context) by injecting one bug into a working query. Each broken query was **run on a real MySQL 8 server**, and kept only if MySQL raised the expected error code. Test domains never appear in training. Details: [`dataset/`](dataset/querysage-mysql-debug/README.md) |
+| **Data** | 7,940 training examples covering **23 MySQL error types** plus a "no error" class. They're built from [gretelai/synthetic_text_to_sql](https://huggingface.co/datasets/gretelai/synthetic_text_to_sql) and [b-mc2/sql-create-context](https://huggingface.co/datasets/b-mc2/sql-create-context) by injecting one bug into a working query. Each broken query was **run on a real MySQL 8 server**, and kept only if MySQL raised the expected error code. Test data is held out: Gretel queries by domain (14 domains never seen in training) and Spider/WikiSQL queries by schema. Details: [`dataset/`](dataset/querysage-mysql-debug/README.md) |
 | **Method** | LoRA (r 16, α 32) on all attention and MLP projections, with [Unsloth](https://github.com/unslothai/unsloth). 2 epochs, learning rate 2e-4 with cosine decay, batch 16, fp16, loss on the answer only. Notebook: [`train/querysage_finetune.ipynb`](train/querysage_finetune.ipynb) |
 | **Training hardware** | Free Google Colab **Tesla T4**: **36 minutes**, 3.2 GB peak VRAM, final train loss 0.082 |
 | **Quantization** | GGUF **Q8_0** (default) and **Q4_K_M**, exported with Unsloth/llama.cpp |
@@ -126,7 +128,7 @@ cd ../frontend;  npm install;  npm run build
 cd ../backend;   uvicorn main:app --port 8000     # open http://localhost:8000
 ```
 
-**Deploy it for free:** Hugging Face Space (model, API and demo database) plus Vercel (UI). See [`docs/DEPLOY.md`](docs/DEPLOY.md).
+**Try it without installing anything:** [querysage-nu.vercel.app](https://querysage-nu.vercel.app). The model runs inside your browser with llama.cpp compiled to WebAssembly, so nothing is sent to a server. Paste-schema mode works there; Live database mode needs the local app. Deployment and the CI/CD pipeline are described in [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ---
 

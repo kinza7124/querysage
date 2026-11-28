@@ -32,11 +32,11 @@ Chat-format examples for teaching a small model (Qwen3-0.6B) to **debug MySQL 8 
 | split | examples | source | purpose |
 |---|---|---|---|
 | `data/train.jsonl` | 7,940 | 81 Gretel domains + Spider/WikiSQL schemas | fine-tuning |
-| `data/validation.jsonl` | 447 | 7 **held-out** domains | eval during training |
-| `data/test.jsonl` | 736 | 15 **held-out** domains | before/after benchmark |
+| `data/validation.jsonl` | 447 | 6 **held-out** Gretel domains + held-out Spider/WikiSQL schemas | eval during training |
+| `data/test.jsonl` | 736 | 14 **held-out** Gretel domains + held-out Spider/WikiSQL schemas | before/after benchmark |
 | `data/test_real.jsonl` | 55 | **hand-written** realistic bugs on the Sakila DB | real-world benchmark |
 
-No source query or domain appears in more than one split (checked automatically; see `stats.json`).
+No source query, Gretel domain or Spider/WikiSQL schema appears in both train and test (checked automatically; see `stats.json` and `tests/test_pipeline.py`).
 
 Token lengths with the Qwen3 chat template: **mean 315, p95 407, max 674**. `max_seq_length = 1024` covers everything. Train set = 2.5M tokens, so 2 epochs on a free Colab T4 take well under an hour.
 
