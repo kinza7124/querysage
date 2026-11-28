@@ -1,6 +1,6 @@
 # Copies the demo database settings (deploy/aiven/.env.vercel, written by setup_demo_db.py)
-# into the Vercel project's Production and Preview environment variables, then redeploys.
-#   powershell -ExecutionPolicy Bypass -File deploy\aiven\push-vercel-env.ps1
+# into the Vercel project's Production and Preview environment variables, then rebuilds production.
+#   pwsh -ExecutionPolicy Bypass -File deploy/aiven/push-vercel-env.ps1      (or powershell.exe)
 $ErrorActionPreference = "Stop"
 $envFile = Join-Path $PSScriptRoot ".env.vercel"
 if (-not (Test-Path $envFile)) { throw "Run 'python deploy/aiven/setup_demo_db.py' first." }
@@ -15,6 +15,8 @@ try {
     }
     Write-Host "set $name"
   }
-  Write-Host "Redeploying production..."
-  npx -y vercel@latest deploy --prod --yes
+  # Rebuild the current production deployment (from git) so the function picks up the settings.
+  # A plain `vercel deploy` from app/frontend fails: the project's root directory is app/frontend.
+  Write-Host "Rebuilding production..."
+  npx -y vercel@latest redeploy querysage-nu.vercel.app --target production
 } finally { Pop-Location }

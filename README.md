@@ -140,7 +140,7 @@ cd ../frontend;  npm install;  npm run build
 cd ../backend;   uvicorn main:app --port 8000     # open http://localhost:8000
 ```
 
-**Try it without installing anything:** [querysage-nu.vercel.app](https://querysage-nu.vercel.app). The model runs inside your browser with llama.cpp compiled to WebAssembly, so nothing is sent to a server. Paste-schema mode works there; Live database mode needs the local app. Deployment and the CI/CD pipeline are described in [`docs/DEPLOY.md`](docs/DEPLOY.md).
+**Try it without installing anything:** [querysage-nu.vercel.app](https://querysage-nu.vercel.app). The model runs inside your browser with llama.cpp compiled to WebAssembly. **Live database** mode runs your queries on a shared MySQL 8 demo database (Sakila), with Run, Debug, Verify and Apply fix; every query is rolled back. **Paste schema** mode sends nothing to any server. To debug against your own database, run the app locally. Deployment and the CI/CD pipeline are described in [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ---
 
