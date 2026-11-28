@@ -1,0 +1,23 @@
+{
+  "name": "querysage-launch-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "music": "python scripts/make_music.py",
+    "render": "remotion render QuerySageLaunch out/launch-silent.mp4 --muted --timeout=180000 && ffmpeg -y -v error -i out/launch-silent.mp4 -i public/music.wav -i public/voiceover.wav -filter_complex \"[2:a]asplit=2[vo][sc];[1:a]volume=0.55[mu];[mu][sc]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=450:makeup=1[duck];[duck][vo]amix=inputs=2:normalize=0:weights='1 1.15',alimiter=limit=0.93[a]\" -map 0:v -map [a] -c:v copy -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart out/querysage-launch.mp4 && node -e \"require('fs').unlinkSync('out/launch-silent.mp4')\"",
+    "logos": "remotion still LockupLight ../brand/querysage-logo-light.png --image-format=png && remotion still LockupDark ../brand/querysage-logo-dark.png --image-format=png",
+    "voiceover": "python scripts/make_voiceover.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.544",
+    "@remotion/google-fonts": "^4.0.544",
+    "@remotion/transitions": "^4.0.544",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.544"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

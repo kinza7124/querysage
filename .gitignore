@@ -1,0 +1,39 @@
+# ---- secrets (never commit) ------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---- Python -----------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# ---- Node / builds ----------------------------------------------------------
+node_modules/
+app/frontend/dist/
+video/build/
+deploy/hf-space/build/
+
+# ---- large artifacts (published on Hugging Face / Google Drive instead) -----
+*.gguf
+*.safetensors
+# rendered MP4s: upload them to YouTube / the submission form
+video/out/
+# duplicate of dataset/querysage-mysql-debug/ (made for the Colab upload)
+dataset/querysage-mysql-debug.zip
+
+# ---- dataset pipeline scratch space ----------------------------------------
+dataset/pipeline/work/
+.mysql-sandbox/
+
+# ---- OS / editor ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# voiceover synthesis cache
+video/.vo-cache/

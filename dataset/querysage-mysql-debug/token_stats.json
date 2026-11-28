@@ -1,0 +1,52 @@
+{
+  "train": {
+    "records": 7940,
+    "invalid": 0,
+    "invalid_ids": [],
+    "fixed_query_uses_table_not_in_schema": 1,
+    "mismatch_ids": [
+      "qs-train-06761"
+    ],
+    "tokens_mean": 315,
+    "tokens_p95": 407,
+    "tokens_max": 674,
+    "answer_tokens_mean": 100,
+    "total_tokens": 2497402
+  },
+  "val": {
+    "records": 447,
+    "invalid": 0,
+    "invalid_ids": [],
+    "fixed_query_uses_table_not_in_schema": 0,
+    "mismatch_ids": [],
+    "tokens_mean": 319,
+    "tokens_p95": 421,
+    "tokens_max": 529,
+    "answer_tokens_mean": 103,
+    "total_tokens": 142688
+  },
+  "test": {
+    "records": 736,
+    "invalid": 0,
+    "invalid_ids": [],
+    "fixed_query_uses_table_not_in_schema": 0,
+    "mismatch_ids": [],
+    "tokens_mean": 317,
+    "tokens_p95": 415,
+    "tokens_max": 587,
+    "answer_tokens_mean": 101,
+    "total_tokens": 233188
+  },
+  "test_real": {
+    "records": 55,
+    "invalid": 0,
+    "invalid_ids": [],
+    "fixed_query_uses_table_not_in_schema": 0,
+    "mismatch_ids": [],
+    "tokens_mean": 334,
+    "tokens_p95": 413,
+    "tokens_max": 483,
+    "answer_tokens_mean": 70,
+    "total_tokens": 18383
+  }
+}

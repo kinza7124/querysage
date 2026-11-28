@@ -1,0 +1,14 @@
+{
+  "gguf": "querysage-Q8_0.gguf",
+  "size_mb": 639,
+  "split": "test_real",
+  "n": 55,
+  "error_type_accuracy_%": 90.9,
+  "exact_fix_match_%": 78.2,
+  "valid_json_%": 100.0,
+  "load_seconds": 0.8,
+  "median_latency_s": 4.38,
+  "p95_latency_s": 24.1,
+  "tokens_per_sec": 11.6,
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel"
+}

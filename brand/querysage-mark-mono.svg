@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>QuerySage (one color)</title>
+  <!-- Single-color glyph for stamps, watermarks and slides. Inherits currentColor. -->
+  <g fill="none" stroke="currentColor">
+    <circle cx="27.5" cy="27.5" r="13" stroke-width="6.5"/>
+  </g>
+  <path d="M35 35C43 31.5 52.5 40.5 52.5 52.5 40.5 52.5 31.5 43 35 35Z" fill="currentColor"/>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "base_test": {
+    "model": "base",
+    "n": 735,
+    "fix_accuracy_%": 34.1,
+    "error_type_accuracy_%": 13.6,
+    "valid_json_%": 97.4,
+    "fixed_query_runs_%": 39.6,
+    "exact_match_%": 27.5,
+    "fix_acc_with_error_msg_%": 47.3,
+    "fix_acc_query_only_%": 5.0,
+    "false_alarm_on_valid_%": 1.7,
+    "split": "test"
+  },
+  "base_test_real": {
+    "model": "base",
+    "n": 55,
+    "fix_accuracy_%": 36.4,
+    "error_type_accuracy_%": 16.4,
+    "valid_json_%": 100.0,
+    "fixed_query_runs_%": 52.7,
+    "exact_match_%": 34.5,
+    "fix_acc_with_error_msg_%": 40.0,
+    "fix_acc_query_only_%": NaN,
+    "false_alarm_on_valid_%": 0.0,
+    "split": "test_real"
+  },
+  "training": {
+    "minutes": 36.2,
+    "train_loss": 0.0823,
+    "gpu": "Tesla T4",
+    "epochs": 2,
+    "batch_size": 16,
+    "peak_vram_gb": 3.16
+  },
+  "finetuned_test": {
+    "model": "finetuned",
+    "n": 735,
+    "fix_accuracy_%": 90.3,
+    "error_type_accuracy_%": 91.6,
+    "valid_json_%": 100.0,
+    "fixed_query_runs_%": 94.0,
+    "exact_match_%": 88.3,
+    "fix_acc_with_error_msg_%": 94.8,
+    "fix_acc_query_only_%": 79.3,
+    "false_alarm_on_valid_%": 13.6,
+    "split": "test"
+  },
+  "finetuned_test_real": {
+    "model": "finetuned",
+    "n": 55,
+    "fix_accuracy_%": 87.3,
+    "error_type_accuracy_%": 92.7,
+    "valid_json_%": 100.0,
+    "fixed_query_runs_%": 89.1,
+    "exact_match_%": 80.0,
+    "fix_acc_with_error_msg_%": 88.0,
+    "fix_acc_query_only_%": NaN,
+    "false_alarm_on_valid_%": 0.0,
+    "split": "test_real"
+  }
+}

@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Semantic tokens ---------- */
+:root {
+  color-scheme: light;
+  --window: #e9ecea;          /* behind panes (only visible at edges) */
+  --pane: #ffffff;            /* editor, results, inspector */
+  --sidebar: #f3f5f4;
+  --sunken: #f6f6f8;          /* code blocks inside panes */
+  --chrome: rgba(244, 246, 245, 0.84);
+  --label: #1d1d1f;
+  --label-2: #5e5e64;
+  --label-3: #8a8a90;
+  --hairline: rgba(0, 0, 0, 0.075);
+  --hairline-strong: rgba(0, 0, 0, 0.13);
+  --fill: rgba(118, 118, 128, 0.12);
+  --fill-2: rgba(118, 118, 128, 0.065);
+  --brand: #2f6152;           /* sage green, wordmark */
+  --ink: #1d1d1f;
+  --ink-contrast: #ffffff;
+  --accent: #1d6b56;          /* evergreen from the mark: text, icons, caret (6.4:1 on white) */
+  --accent-fill: #1d6b56;     /* primary buttons, white text on top */
+  --accent-fill-hover: #175a48;
+  --accent-soft: rgba(29, 107, 86, 0.1);
+  --selection: rgba(29, 107, 86, 0.16);
+  --glow: rgba(47, 97, 82, 0.18);
+  --green: #258a3c;
+  --green-soft: rgba(52, 199, 89, 0.12);
+  --red: #c4141f;
+  --red-soft: rgba(255, 59, 48, 0.085);
+  --orange: #b04d00;
+  --orange-soft: rgba(255, 149, 0, 0.12);
+  --purple: #7d3aa3;
+  --purple-soft: rgba(175, 82, 222, 0.1);
+  --indigo: #3a37a8;
+  --indigo-soft: rgba(88, 86, 214, 0.1);
+  --teal: #0b6f6a;
+  --teal-soft: rgba(48, 176, 199, 0.12);
+  --pink: #bf1048;
+  --pink-soft: rgba(255, 45, 85, 0.09);
+  --shadow-pop: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 10px 36px -6px rgba(0, 0, 0, 0.22);
+  --shadow-btn: 0 0.5px 1px rgba(0, 0, 0, 0.18), inset 0 0.5px 0 rgba(255, 255, 255, 0.25);
+  /* syntax (Xcode "Default Light") */
+  --syn-keyword: #9b2393;
+  --syn-string: #c41a16;
+  --syn-number: #1c00cf;
+  --syn-function: #326d74;
+  --syn-comment: #707f8c;
+  --syn-operator: #5d6c79;
+  --syn-type: #6c36a9;
+}
+
+.dark {
+  color-scheme: dark;
+  --window: #090b0a;
+  --pane: #1b1b1d;
+  --sidebar: #141716;
+  --sunken: #141416;
+  --chrome: rgba(27, 31, 29, 0.84);
+  --label: #f2f2f4;
+  --label-2: #a6a6ac;
+  --label-3: #7c7c83;
+  --hairline: rgba(255, 255, 255, 0.075);
+  --hairline-strong: rgba(255, 255, 255, 0.13);
+  --fill: rgba(118, 118, 128, 0.26);
+  --fill-2: rgba(118, 118, 128, 0.13);
+  --brand: #9fd394;
+  --ink: #f2f2f4;
+  --ink-contrast: #111113;
+  --accent: #6fd1ab;
+  --accent-fill: #24806a;     /* 4.8:1 with white text */
+  --accent-fill-hover: #2b8d75;
+  --accent-soft: rgba(111, 209, 171, 0.14);
+  --selection: rgba(111, 209, 171, 0.24);
+  --glow: rgba(111, 209, 171, 0.14);
+  --green: #3ad36a;
+  --green-soft: rgba(48, 209, 88, 0.13);
+  --red: #ff6b63;
+  --red-soft: rgba(255, 69, 58, 0.13);
+  --orange: #ffb04a;
+  --orange-soft: rgba(255, 159, 10, 0.14);
+  --purple: #d797ff;
+  --purple-soft: rgba(191, 90, 242, 0.15);
+  --indigo: #a9a7ff;
+  --indigo-soft: rgba(94, 92, 230, 0.2);
+  --teal: #62e0f5;
+  --teal-soft: rgba(64, 200, 224, 0.13);
+  --pink: #ff6c8a;
+  --pink-soft: rgba(255, 55, 95, 0.14);
+  --shadow-pop: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 16px 48px -8px rgba(0, 0, 0, 0.75);
+  --shadow-btn: 0 0.5px 1px rgba(0, 0, 0, 0.5), inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
+  --syn-keyword: #fc5fa3;
+  --syn-string: #fc6a5d;
+  --syn-number: #d0bf69;
+  --syn-function: #67b7a4;
+  --syn-comment: #6c7986;
+  --syn-operator: #a6a6ac;
+  --syn-type: #d0a8ff;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --color-window: var(--window);
+  --color-pane: var(--pane);
+  --color-sidebar: var(--sidebar);
+  --color-sunken: var(--sunken);
+  --color-chrome: var(--chrome);
+  --color-label: var(--label);
+  --color-label-2: var(--label-2);
+  --color-label-3: var(--label-3);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-fill: var(--fill);
+  --color-fill-2: var(--fill-2);
+  --color-brand: var(--brand);
+  --color-ink: var(--ink);
+  --color-ink-contrast: var(--ink-contrast);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-fill-hover: var(--accent-fill-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--green);
+  --color-ok-soft: var(--green-soft);
+  --color-bad: var(--red);
+  --color-bad-soft: var(--red-soft);
+  --color-warn: var(--orange);
+  --color-warn-soft: var(--orange-soft);
+
+  --shadow-pop: var(--shadow-pop);
+  --shadow-btn: var(--shadow-btn);
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-window text-label font-sans antialiased;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--selection);
+  }
+  :focus-visible {
+    outline: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 1px var(--accent);
+  }
+}
+@utility rule-b {
+  box-shadow: inset 0 -1px 0 var(--hairline);
+}
+@utility rule-t {
+  box-shadow: inset 0 1px 0 var(--hairline);
+}
+@utility vibrancy {
+  background: var(--chrome);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+@utility eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--label-3);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fill) transparent;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(320%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fix-flash {
+  0% { background-color: var(--accent-soft); }
+  100% { background-color: transparent; }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.94); opacity: 0.82; }
+}

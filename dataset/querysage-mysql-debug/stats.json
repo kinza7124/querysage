@@ -1,0 +1,144 @@
+{
+  "train": {
+    "total": 7940,
+    "by_type": {
+      "aggregate_in_where": 340,
+      "ambiguous_column": 340,
+      "clause_order": 340,
+      "derived_table_alias": 340,
+      "dialect_mismatch": 340,
+      "duplicate_alias": 340,
+      "group_by_missing_column": 340,
+      "insert_value_count": 340,
+      "keyword_typo": 340,
+      "missing_comma": 340,
+      "missing_group_by": 340,
+      "missing_keyword": 340,
+      "no_error": 700,
+      "quoted_identifier": 340,
+      "reserved_word_identifier": 157,
+      "subquery_multiple_columns": 340,
+      "subquery_multiple_rows": 197,
+      "trailing_comma": 340,
+      "unbalanced_parentheses": 340,
+      "unclosed_quote": 340,
+      "union_column_count": 86,
+      "unknown_column": 340,
+      "unknown_table": 340,
+      "unquoted_string": 340
+    },
+    "by_source": {
+      "gretelai/synthetic_text_to_sql": 7280,
+      "b-mc2/sql-create-context": 660
+    },
+    "error_shown": 5412,
+    "dialect_subtypes": {
+      "datediff": 46,
+      "getdate": 55,
+      "pg_interval": 54,
+      "datepart": 54,
+      "top": 59,
+      "ilike": 53,
+      "len": 4,
+      "isnull": 12,
+      "pg_cast": 3
+    },
+    "domains": 81
+  },
+  "val": {
+    "total": 447,
+    "by_type": {
+      "aggregate_in_where": 18,
+      "ambiguous_column": 18,
+      "clause_order": 18,
+      "derived_table_alias": 18,
+      "dialect_mismatch": 18,
+      "duplicate_alias": 18,
+      "group_by_missing_column": 18,
+      "insert_value_count": 18,
+      "keyword_typo": 18,
+      "missing_comma": 18,
+      "missing_group_by": 18,
+      "missing_keyword": 18,
+      "no_error": 40,
+      "quoted_identifier": 18,
+      "reserved_word_identifier": 18,
+      "subquery_multiple_columns": 18,
+      "subquery_multiple_rows": 12,
+      "trailing_comma": 18,
+      "unbalanced_parentheses": 18,
+      "unclosed_quote": 18,
+      "union_column_count": 17,
+      "unknown_column": 18,
+      "unknown_table": 18,
+      "unquoted_string": 18
+    },
+    "by_source": {
+      "gretelai/synthetic_text_to_sql": 429,
+      "b-mc2/sql-create-context": 18
+    },
+    "error_shown": 311,
+    "dialect_subtypes": {
+      "top": 3,
+      "pg_interval": 3,
+      "getdate": 2,
+      "datepart": 3,
+      "ilike": 3,
+      "datediff": 2,
+      "isnull": 1,
+      "len": 1
+    },
+    "domains": 7
+  },
+  "test": {
+    "total": 736,
+    "by_type": {
+      "aggregate_in_where": 30,
+      "ambiguous_column": 30,
+      "clause_order": 30,
+      "derived_table_alias": 30,
+      "dialect_mismatch": 30,
+      "duplicate_alias": 30,
+      "group_by_missing_column": 30,
+      "insert_value_count": 30,
+      "keyword_typo": 30,
+      "missing_comma": 30,
+      "missing_group_by": 30,
+      "missing_keyword": 30,
+      "no_error": 60,
+      "quoted_identifier": 30,
+      "reserved_word_identifier": 30,
+      "subquery_multiple_columns": 30,
+      "subquery_multiple_rows": 28,
+      "trailing_comma": 30,
+      "unbalanced_parentheses": 30,
+      "unclosed_quote": 30,
+      "union_column_count": 18,
+      "unknown_column": 30,
+      "unknown_table": 30,
+      "unquoted_string": 30
+    },
+    "by_source": {
+      "gretelai/synthetic_text_to_sql": 691,
+      "b-mc2/sql-create-context": 45
+    },
+    "error_shown": 497,
+    "dialect_subtypes": {
+      "isnull": 4,
+      "len": 3,
+      "pg_interval": 3,
+      "ilike": 5,
+      "top": 4,
+      "getdate": 4,
+      "pg_cast": 2,
+      "datepart": 4,
+      "datediff": 1
+    },
+    "domains": 15
+  },
+  "leakage": {
+    "source_overlap_train_test": 0,
+    "source_overlap_train_val": 0,
+    "domain_overlap_train_test": 0
+  }
+}

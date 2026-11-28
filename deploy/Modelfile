@@ -1,0 +1,25 @@
+# Ollama model definition for QuerySage.
+# Put the GGUF from the Colab notebook next to this file, then:
+#   ollama create querysage -f Modelfile
+# (switch FROM to the Q4_K_M file for the smallest model)
+FROM ./querysage-Q8_0.gguf
+
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- range .Messages }}{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}<|im_end|>
+{{ end }}{{- end }}<|im_start|>assistant
+<think>
+
+</think>
+
+"""
+
+PARAMETER temperature 0
+PARAMETER num_ctx 4096
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+
+SYSTEM """You are QuerySage, a MySQL 8 debugging assistant. Given a database schema, a SQL query and optionally the MySQL error it produced, find the bug, fix it with the smallest possible change, and explain the fix. Respond ONLY with a JSON object with the keys "error_type", "cause", "fixed_query" and "explanation". If the query is already correct, use "error_type": "no_error" and return the query unchanged."""
