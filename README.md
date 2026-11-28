@@ -48,6 +48,18 @@
   📓 <b><a href="train/querysage_finetune.ipynb">Training notebook</a></b>
 </p>
 
+## Links
+
+| | |
+|---|---|
+| ▶ **Live demo** (model runs in your browser) | https://querysage-nu.vercel.app |
+| 🤗 **Model** (GGUF Q8_0 + Q4_K_M, model card) | https://huggingface.co/Kinzaaa/QuerySage-Qwen3-0.6B-GGUF |
+| 🎬 **Launch video** (95 s, narrated) | [GitHub release v1.0](https://github.com/kinza7124/querysage/releases/tag/v1.0) |
+| 📊 **Dataset** (train / validation / test / test_real) | [dataset/querysage-mysql-debug](dataset/querysage-mysql-debug/README.md) |
+| 📓 **Training notebook** (free Colab T4) | [train/querysage_finetune.ipynb](train/querysage_finetune.ipynb) |
+| 🏁 **Hackathon entry** | [finetune-anywhere PR #45](https://github.com/junaiddshaukat/finetune-anywhere/pull/45) |
+| 🛠 **Run locally** / **Deploy** | [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md) · [docs/DEPLOY.md](docs/DEPLOY.md) |
+
 ---
 
 ## Highlights
