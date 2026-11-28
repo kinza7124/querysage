@@ -41,7 +41,7 @@
 
 <p align="center">
   🎬 <b><a href="https://github.com/kinza7124/querysage/releases/download/v1.0/querysage-launch.mp4">Launch video</a></b> &nbsp;·&nbsp;
-  🤗 <b>Model:</b> <i>Hugging Face link coming</i> &nbsp;·&nbsp;
+  🤗 <b><a href="https://huggingface.co/Kinzaaa/QuerySage-Qwen3-0.6B-GGUF">Model on Hugging Face</a></b> &nbsp;·&nbsp;
   📊 <b><a href="dataset/querysage-mysql-debug/README.md">Dataset</a></b> &nbsp;·&nbsp;
   📓 <b><a href="train/querysage_finetune.ipynb">Training notebook</a></b>
 </p>
